@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 직장인 번아웃 관리 및 워라밸 개선 대시보드</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #F4F7F6;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FBFA;
+      --border: #E2EAE7;
+      --border-strong: #CBD8D3;
+
+      --text-main: #0F172A;
+      --text-sub: #475569;
+      --text-muted: #64748B;
+
+      --teal-900: #134E4A;
+      --teal-700: #0F766E;
+      --teal-600: #0D9488;
+      --teal-500: #14B8A6;
+      --teal-100: #CCFBF1;
+      --teal-50: #F0FDFA;
+
+      --rose-600: #E11D48;
+      --rose-500: #F43F5E;
+      --rose-100: #FFE4E6;
+      --rose-50: #FFF1F2;
+
+      --amber-600: #D97706;
+      --amber-500: #F59E0B;
+      --amber-100: #FEF3C7;
+      --amber-50: #FFFBEB;
+
+      --indigo-600: #4F46E5;
+      --indigo-50: #EEF2FF;
+
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 12px 28px rgba(15, 118, 110, 0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', '맑은 고딕', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal-700), var(--teal-500));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--teal-700);
+      background: rgba(15, 118, 110, 0.06);
+    }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--teal-700);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--teal-600);
+      color: var(--teal-700);
+      background: var(--teal-50);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px 24px 64px;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(125deg, #0F3D3A 0%, #0F766E 58%, #14B8A6 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(15, 61, 58, 0.16);
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-quote {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 640px;
+    }
+
+    .hero-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      z-index: 1;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .hero-pill-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 4px;
+    }
+
+    .hero-pill-val {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-rose { background: var(--rose-100); color: var(--rose-600); }
+    .badge-amber { background: var(--amber-100); color: var(--amber-600); }
+    .badge-teal { background: var(--teal-100); color: var(--teal-700); }
+    .badge-indigo { background: var(--indigo-50); color: var(--indigo-600); }
+
+    .kpi-value {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .kpi-value.rose { color: var(--rose-600); }
+    .kpi-value.amber { color: var(--amber-600); }
+    .kpi-value.teal { color: var(--teal-700); }
+
+    .kpi-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Section Headers */
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section.hidden {
+      display: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--teal-700);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .section-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Donut Chart Layout */
+    .donut-wrap {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .donut-svg-box {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .donut-center-val {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--rose-600);
+      line-height: 1;
+    }
+
+    .donut-center-lbl {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease;
+    }
+
+    .legend-item:hover {
+      border-color: var(--teal-500);
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .legend-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .legend-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .legend-val {
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Knowledge worker bar */
+    .deep-bar-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .progress-track {
+      height: 12px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Age Bar Chart */
+    .age-chart-area {
+      position: relative;
+      padding-top: 12px;
+    }
+
+    .age-bars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: end;
+      height: 210px;
+      padding: 16px 12px 0;
+      position: relative;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .avg-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1.5px dashed var(--teal-600);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .avg-tag {
+      position: absolute;
+      right: 6px;
+      top: -22px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal-700);
+      background: var(--teal-50);
+      border: 1px solid var(--teal-100);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .age-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      cursor: pointer;
+    }
+
+    .age-val-lbl {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .age-bar {
+      width: 56px;
+      border-radius: 10px 10px 0 0;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .age-col:hover .age-bar,
+    .age-col.selected .age-bar {
+      filter: brightness(1.06);
+      transform: scaleY(1.02);
+      transform-origin: bottom;
+    }
+
+    .age-labels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 10px 12px 0;
+      text-align: center;
+    }
+
+    .age-name {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .age-role {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .insight-box {
+      margin-top: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--rose-500);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    /* Stacked Horizontal Bars */
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stack-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .stack-title {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .stack-total {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--rose-600);
+    }
+
+    .stack-track {
+      height: 22px;
+      background: #EDF2F1;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .stack-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      transition: width 0.6s ease;
+    }
+
+    .stack-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    /* Coping Cards */
+    .coping-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .coping-card {
+      background: var(--teal-50);
+      border: 1px solid var(--teal-100);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .coping-rank {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--teal-700);
+      margin-bottom: 4px;
+    }
+
+    .coping-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--teal-900);
+      margin-bottom: 4px;
+    }
+
+    .coping-desc {
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    /* Cause Factors */
+    .factor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .factor-card:hover {
+      border-color: var(--rose-500);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .factor-code {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--rose-600);
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .factor-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .factor-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rose-600);
+      background: var(--rose-50);
+      border: 1px solid var(--rose-100);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .factor-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+
+    /* 3-Stage Virtuous Cycle */
+    .cycle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .cycle-step {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4FBF9 100%);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .cycle-step.active,
+    .cycle-step:hover {
+      border-color: var(--teal-600);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .cycle-step-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--teal-700);
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .cycle-step-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .cycle-step-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    /* Smart Work Rules & Deep Work Timeline */
+    .rule-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .timeline-bar {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 4px;
+      margin-top: 14px;
+    }
+
+    .tl-slot {
+      border-radius: 6px;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      background: #E2E8F0;
+      color: var(--text-sub);
+    }
+
+    .tl-slot.deep {
+      background: linear-gradient(135deg, var(--teal-700), var(--teal-500));
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
+    }
+
+    .tl-slot.lunch {
+      background: var(--amber-100);
+      color: var(--amber-600);
+    }
+
+    /* Before/After Table */
+    .filter-pills {
+      display: inline-flex;
+      gap: 4px;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+
+    .filter-pill {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--surface);
+      color: var(--teal-700);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+    }
+
+    .compare-table th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .compare-table td {
+      padding: 14px;
+      font-size: 13.5px;
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compare-table td:first-child {
+      border-left: 1px solid var(--border);
+      border-radius: 10px 0 0 10px;
+      font-weight: 800;
+      width: 120px;
+      color: var(--text-main);
+    }
+
+    .compare-table td:last-child {
+      border-right: 1px solid var(--border);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .cell-before {
+      color: #9F1239;
+      background: #FFF7F8 !important;
+    }
+
+    .cell-after {
+      color: #115E59;
+      background: #F0FDFA !important;
+      font-weight: 600;
+    }
+
+    .dimmed {
+      opacity: 0.28;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Welfare Programs */
+    .program-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      background: var(--surface);
+    }
+
+    .program-item {
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .program-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--teal-900);
+      margin-bottom: 4px;
+    }
+
+    .program-item-desc {
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    /* Target KPI + Roadmap */
+    .target-kpi-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F0FDFA 100%);
+      border: 1px solid var(--teal-100);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      text-align: center;
+    }
+
+    .target-kpi-val {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--teal-700);
+      letter-spacing: -0.03em;
+      margin: 8px 0 6px;
+    }
+
+    .roadmap-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .rm-step {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .rm-step:hover,
+    .rm-step.active {
+      border-color: var(--teal-600);
+      background: var(--teal-50);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .rm-code {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--teal-700);
+      margin-bottom: 4px;
+    }
+
+    .rm-time {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .rm-task {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .rm-state {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .rm-step.active .rm-state {
+      background: var(--teal-700);
+      color: #fff;
+      border-color: var(--teal-700);
+    }
+
+    /* Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .slider-group {
+      margin-bottom: 16px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--teal-600);
+      cursor: pointer;
+    }
+
+    .sim-results {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .sim-metric {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    .sim-metric-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--teal-700);
+      margin: 4px 0;
+    }
+
+    .sim-metric-lbl {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Tooltip */
+    .tooltip {
+      position: fixed;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.94);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      max-width: 240px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .hero-banner, .grid-2, .grid-12, .sim-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .cycle-grid { grid-template-columns: 1fr; }
+      .roadmap-steps { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid, .donut-wrap, .coping-grid, .sim-results, .roadmap-steps { grid-template-columns: 1fr; }
+      .topbar-inner { padding: 12px 16px; }
+      .container { padding: 16px 16px 48px; }
+      .hero-quote { font-size: 19px; }
+      .timeline-bar { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media print {
+      .topbar, .topbar-actions, .filter-pills { display: none !important; }
+      .section.hidden { display: block !important; }
+      body { background: #fff; }
+      .card, .kpi-card, .factor-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="tooltip" class="tooltip"></div>
+
+  <!-- Sticky Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">26</div>
+        <div>
+          <div class="brand-title">2026 직장인 번아웃 관리 &amp; 워라밸 개선 대시보드</div>
+          <div class="brand-sub">원본 데이터: 2026_직장인_번아웃_관리_및_워라밸_개선_제안_자료.xlsx (4개 시트 통합)</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="navTabs" aria-label="대시보드 섹션 전환">
+        <button class="nav-tab active" data-target="all">전체 보기</button>
+        <button class="nav-tab" data-target="sec-stats">① 현황·통계</button>
+        <button class="nav-tab" data-target="sec-cause">② 원인·비전</button>
+        <button class="nav-tab" data-target="sec-action">③ 실행 제안</button>
+        <button class="nav-tab" data-target="sec-roadmap">④ 기대효과·로드맵</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <a href="./index.html" class="btn-outline" style="text-decoration:none;">← 제안서 메인</a>
+        <button class="btn-outline" onclick="window.print()">🖨️ PDF / 인쇄</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Vision Banner -->
+    <section class="hero-banner">
+      <div>
+        <div class="hero-kicker">2026 WORK-LIFE BALANCE INITIATIVE</div>
+        <h1 class="hero-quote">“휴식은 성과의 반대가 아니라,<br/>지속 가능한 성장을 여는 에너지다”</h1>
+        <p class="hero-desc">
+          직장인 10명 중 7명(69.0%)이 번아웃을 경험하는 현실에서, 습관적 야근·장기 회의·퇴근 후 연락을 끊어내고
+          <strong>회복(Recovery) → 몰입(Deep Focus) → 지속 성장(Sustainable Growth)</strong>의 선순환 조직 문화를 설계합니다.
+        </p>
+      </div>
+      <div class="hero-pill-grid">
+        <div class="hero-pill">
+          <div class="hero-pill-label">업무 몰입도 목표</div>
+          <div class="hero-pill-val tabular">+25%</div>
+        </div>
+        <div class="hero-pill">
+          <div class="hero-pill-label">핵심 인력 이직률</div>
+          <div class="hero-pill-val tabular">-30%</div>
+        </div>
+        <div class="hero-pill">
+          <div class="hero-pill-label">조직 건강 지수</div>
+          <div class="hero-pill-val tabular">4.5<span style="font-size:13px;font-weight:600;opacity:.8">/5.0</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top KPI Cards -->
+    <section class="kpi-grid" aria-label="핵심 요약 지표">
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">전체 직장인 번아웃 경험률</span>
+          <span class="badge badge-rose">잡코리아</span>
+        </div>
+        <div class="kpi-value rose tabular">69.0%</div>
+        <div class="kpi-meta">매우 자주 19.6% · 가끔 46.4% (10명 중 7명 경험)</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">지식근로자 체감 번아웃</span>
+          <span class="badge badge-rose">글로벌 전문기관</span>
+        </div>
+        <div class="kpi-value rose tabular">93.0%</div>
+        <div class="kpi-meta">인지 과부하·디지털 피로 등 심층 소진 수준</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">30대 핵심 실무진 경험률</span>
+          <span class="badge badge-amber">전 연령 최고치</span>
+        </div>
+        <div class="kpi-value amber tabular">75.3%</div>
+        <div class="kpi-meta">20~40대 평균(65.6%) 대비 +9.7%p · 최우선 보호</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">휴일·주말 근무 경험 합계</span>
+          <span class="badge badge-teal">피로 누적 1위</span>
+        </div>
+        <div class="kpi-value teal tabular">44.4%</div>
+        <div class="kpi-meta">가끔/자주 26.9% + 빈번 17.5% · 휴식권 침해</div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 현황 및 실태 통계 -->
+    <section id="sec-stats" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-num">SHEET 01 · BURNOUT STATUS</div>
+          <h2 class="section-title">① 직장인 번아웃 현황 및 업무 피로 누적 실태</h2>
+        </div>
+        <span class="section-note">막대나 차트 항목에 마우스를 올리거나 클릭하면 상세 해석을 확인할 수 있습니다.</span>
+      </div>
+
+      <div class="grid-12" style="margin-bottom: 18px;">
+        <!-- Donut Chart -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">직장인 번아웃 경험률 분포</div>
+              <div class="card-sub">전체 직장인(잡코리아) vs 지식근로자 심층</div>
+            </div>
+            <span class="badge badge-rose">위험 수준</span>
+          </div>
+
+          <div class="donut-wrap">
+            <div class="donut-svg-box">
+              <svg viewBox="0 0 180 180" width="180" height="180" aria-label="번아웃 경험률 도넛 차트">
+                <circle cx="90" cy="90" r="68" fill="none" stroke="#E2E8F0" stroke-width="20"></circle>
+                <!-- 69% arc: circumference = 2*pi*68 = 427.26 -> 69% = 294.81 -->
+                <circle
+                  cx="90" cy="90" r="68" fill="none"
+                  stroke="#E11D48" stroke-width="20"
+                  stroke-dasharray="294.81 427.26"
+                  stroke-linecap="round"
+                  transform="rotate(-90 90 90)"
+                  data-tip="번아웃 경험 있음: 69.0% (매우 자주 19.6% · 가끔 46.4%)"
+                  style="cursor:pointer"
+                ></circle>
+                <!-- 31% remainder visual highlight -->
+                <circle
+                  cx="90" cy="90" r="68" fill="none"
+                  stroke="#0D9488" stroke-width="20"
+                  stroke-dasharray="122 427.26"
+                  stroke-dashoffset="-300"
+                  stroke-linecap="round"
+                  transform="rotate(-90 90 90)"
+                  data-tip="번아웃 경험 없음: 31.0% (예방적 워라밸 관리 필요 계층)"
+                  style="cursor:pointer; opacity:0.85"
+                ></circle>
+              </svg>
+              <div class="donut-center">
+                <div class="donut-center-val tabular">69.0%</div>
+                <div class="donut-center-lbl">번아웃 경험</div>
+              </div>
+            </div>
+
+            <div class="legend-list">
+              <div class="legend-item">
+                <div class="legend-left">
+                  <span class="dot" style="background:#E11D48;"></span>
+                  <div>
+                    <div class="legend-name">번아웃 경험 있음</div>
+                    <div class="legend-desc">매우 자주 19.6% · 가끔 46.4% (10명 중 7명)</div>
+                  </div>
+                </div>
+                <div class="legend-val tabular" style="color:#E11D48;">69.0%</div>
+              </div>
+
+              <div class="legend-item">
+                <div class="legend-left">
+                  <span class="dot" style="background:#0D9488;"></span>
+                  <div>
+                    <div class="legend-name">번아웃 경험 없음</div>
+                    <div class="legend-desc">예방적 워라밸 관리 필요 계층</div>
+                  </div>
+                </div>
+                <div class="legend-val tabular" style="color:#0F766E;">31.0%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="deep-bar-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;font-weight:700;">지식근로자 심층 (직장생활 중 번아웃 경험)</span>
+              <span class="tabular" style="font-size:16px;font-weight:800;color:#BE123C;">93.0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:93%;background:linear-gradient(90deg,#FB7185,#BE123C);"></div>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);">
+              글로벌 전문기관 조사 · 인지 과부하 및 디지털 피로 등 체감 소진 수준 반영
+            </div>
+          </div>
+        </div>
+
+        <!-- Age Group Bar Chart -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">연령대별 번아웃 경험률</div>
+              <div class="card-sub">각 연령대 막대를 클릭해 직급별 시사점을 확인하세요</div>
+            </div>
+            <span class="badge badge-amber">평균 65.6%</span>
+          </div>
+
+          <div class="age-chart-area">
+            <div class="age-bars">
+              <!-- Average line at 65.63% of 100% scale -> bottom: 65.63% -->
+              <div class="avg-line" style="bottom: 65.63%;">
+                <span class="avg-tag tabular">20~40대 평균 65.6%</span>
+              </div>
+
+              <div class="age-col" data-age="20">
+                <div class="age-val-lbl tabular" style="color:#0F766E;">61.1%</div>
+                <div class="age-bar" style="height: 61.1%; background: linear-gradient(180deg, #2DD4BF, #0F766E);"
+                     data-tip="20대 주니어 실무진: 61.1% (초기 직무 적응 및 성장 불안 동반)"></div>
+              </div>
+
+              <div class="age-col selected" data-age="30">
+                <div class="age-val-lbl tabular" style="color:#E11D48;">75.3% ★</div>
+                <div class="age-bar" style="height: 75.3%; background: linear-gradient(180deg, #FB7185, #E11D48); box-shadow: 0 6px 18px rgba(225,29,72,0.28);"
+                     data-tip="30대 핵심 실무진: 75.3% (전 연령 최고치 · 최우선 보호 필요)"></div>
+              </div>
+
+              <div class="age-col" data-age="40">
+                <div class="age-val-lbl tabular" style="color:#0F766E;">60.5%</div>
+                <div class="age-bar" style="height: 60.5%; background: linear-gradient(180deg, #5EEAD4, #0D9488);"
+                     data-tip="40대 중간 관리자: 60.5% (관리 부담 및 조직 성과 압박 상존)"></div>
+              </div>
+            </div>
+
+            <div class="age-labels">
+              <div>
+                <div class="age-name">20대</div>
+                <div class="age-role">주니어 실무진</div>
+              </div>
+              <div>
+                <div class="age-name" style="color:#E11D48;">30대 (최고치)</div>
+                <div class="age-role">핵심 실무진</div>
+              </div>
+              <div>
+                <div class="age-name">40대</div>
+                <div class="age-role">중간 관리자</div>
+              </div>
+            </div>
+
+            <div class="insight-box" id="ageInsight">
+              <strong>30대 핵심 실무진 (75.3% · 전 연령 최고):</strong> 실무 책임이 집중되어 이탈 및 번아웃 리스크가 가장 높은 계층으로, 최우선 보호 및 업무 재설계가 필요합니다.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fatigue & Coping -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">업무 피로 누적 실태 및 직장인 극복 방식</div>
+            <div class="card-sub">가끔/자주 경험 + 빈번 경험 합계 기준 (단위: %)</div>
+          </div>
+          <div style="display:flex;gap:12px;font-size:12px;color:var(--text-sub);align-items:center;">
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span class="dot" style="background:#F59E0B;margin:0;"></span>가끔 / 자주</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;"><span class="dot" style="background:#E11D48;margin:0;"></span>빈번</span>
+          </div>
+        </div>
+
+        <div class="stack-list">
+          <div>
+            <div class="stack-row-head">
+              <span class="stack-title">1. 휴일·주말 근무 경험</span>
+              <span class="stack-total tabular">합계 44.4%</span>
+            </div>
+            <div class="stack-track">
+              <div class="stack-seg tabular" style="width: 26.9%; background:#F59E0B;" data-tip="가끔/자주: 26.9%">26.9%</div>
+              <div class="stack-seg tabular" style="width: 17.5%; background:#E11D48;" data-tip="빈번: 17.5%">17.5%</div>
+            </div>
+            <div class="stack-caption">주말·공휴일 휴식권 침해 심각</div>
+          </div>
+
+          <div>
+            <div class="stack-row-head">
+              <span class="stack-title">2. 현재 업무량 과다</span>
+              <span class="stack-total tabular">합계 42.4%</span>
+            </div>
+            <div class="stack-track">
+              <div class="stack-seg tabular" style="width: 42.4%; background:#F59E0B;" data-tip="업무량 과다 응답: 42.4%">42.4%</div>
+            </div>
+            <div class="stack-caption">직장인이 꼽은 번아웃 주원인 1위</div>
+          </div>
+
+          <div>
+            <div class="stack-row-head">
+              <span class="stack-title">3. 퇴근 후 추가 업무</span>
+              <span class="stack-total tabular">합계 40.1%</span>
+            </div>
+            <div class="stack-track">
+              <div class="stack-seg tabular" style="width: 28.4%; background:#F59E0B;" data-tip="가끔/자주: 28.4%">28.4%</div>
+              <div class="stack-seg tabular" style="width: 11.7%; background:#E11D48;" data-tip="빈번: 11.7%">11.7%</div>
+            </div>
+            <div class="stack-caption">가정·개인 시간까지 업무 연장</div>
+          </div>
+        </div>
+
+        <div class="coping-grid">
+          <div class="coping-card">
+            <div class="coping-rank">극복 방식 1위</div>
+            <div class="coping-val tabular">47~48%</div>
+            <div class="coping-desc">휴가 또는 휴식을 통한 온전한 재충전</div>
+          </div>
+          <div class="coping-card">
+            <div class="coping-rank">극복 방식 2위</div>
+            <div class="coping-val tabular">41~42%</div>
+            <div class="coping-desc">취미 활동 및 운동을 통한 스트레스 해소</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 원인 분석 및 비전 -->
+    <section id="sec-cause" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-num">SHEET 02 · ROOT CAUSES &amp; VISION</div>
+          <h2 class="section-title">② 워라밸 3대 저해 요인 및 2026 선순환 비전 모델</h2>
+        </div>
+        <span class="section-note">핵심 원인 진단에서 3단계 선순환 조직 문화로의 전환 구조</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="factor-card">
+          <div class="factor-code">FACTOR 01</div>
+          <div class="factor-title">습관적 야근과 과부하</div>
+          <div class="factor-tag">업무량 과다 42.4% · 생체 리듬 붕괴</div>
+          <p class="factor-desc">정시 내 소화 어려운 비효율적 업무 배분과 야근을 성실함으로 여기는 낡은 관행이 만성 피로를 유발합니다.</p>
+        </div>
+
+        <div class="factor-card">
+          <div class="factor-code">FACTOR 02</div>
+          <div class="factor-title">목적 없는 장기 회의</div>
+          <div class="factor-tag">인지 피로 가중 · 몰입 시간 실종</div>
+          <p class="factor-desc">안건·결론 없이 1시간 이상 이어지는 회의와 파편화된 일정으로 핵심 업무 흐름이 지속적으로 단절됩니다.</p>
+        </div>
+
+        <div class="factor-card">
+          <div class="factor-code">FACTOR 03</div>
+          <div class="factor-title">퇴근 후 상시 연락</div>
+          <div class="factor-tag">디지털 피로 · 휴식권 침해</div>
+          <p class="factor-desc">야간·주말 메신저 알림으로 긴장 상태가 유지되며, 일과 삶의 경계 붕괴로 온전한 회복이 지연됩니다.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 18px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">2026 워라밸 3단계 선순환 모델</div>
+            <div class="card-sub">Recovery → Deep Focus → Sustainable Growth</div>
+          </div>
+          <span class="badge badge-teal">지속 성장 프레임워크</span>
+        </div>
+
+        <div class="cycle-grid">
+          <div class="cycle-step active">
+            <div class="cycle-step-num">STEP 01 · RECOVERY</div>
+            <div class="cycle-step-title">온전한 회복</div>
+            <p class="cycle-step-desc">퇴근 후 연결 차단 권리 보장과 심리적 안전감 기반의 재충전</p>
+          </div>
+          <div class="cycle-step">
+            <div class="cycle-step-num">STEP 02 · DEEP FOCUS</div>
+            <div class="cycle-step-title">고밀도 몰입</div>
+            <p class="cycle-step-desc">불필요한 회의와 보고를 덜어내고 핵심 성과에 집중하는 스마트 워크</p>
+          </div>
+          <div class="cycle-step">
+            <div class="cycle-step-num">STEP 03 · SUSTAINABLE GROWTH</div>
+            <div class="cycle-step-title">지속 가능한 성장</div>
+            <p class="cycle-step-desc">개인의 웰빙과 조직의 비즈니스 성과가 함께 높아지는 선순환 문화</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 실행 제안 및 Before/After -->
+    <section id="sec-action" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-num">SHEET 03 · ACTION PLAN</div>
+          <h2 class="section-title">③ 실행 제안 — 스마트 워크 룰 &amp; 리프레시 복지 프로그램</h2>
+        </div>
+        <span class="section-note">일하는 방식의 혁신(Rule)과 회복 지원 제도(Program) 투트랙 추진</span>
+      </div>
+
+      <!-- Smart Work Core Rules -->
+      <div class="grid-2" style="margin-bottom: 18px;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">RULE 01 · 집중 근무 시간제 (Deep Work Zone)</div>
+              <div class="card-sub">매일 오전 10~12시 · 오후 2~4시 회의 및 메신저 알림 OFF</div>
+            </div>
+            <span class="badge badge-teal">일 4시간 몰입</span>
+          </div>
+          <p style="font-size:13px;color:var(--text-sub);">
+            하루 중 핵심 4시간을 방해 없는 코어 몰입 시간으로 지정해 고부가가치 업무 생산성을 극대화합니다.
+          </p>
+          <div class="timeline-bar" aria-label="집중 근무 시간표">
+            <div class="tl-slot">09시<br/><span style="font-weight:500;">준비</span></div>
+            <div class="tl-slot deep">10시<br/>DEEP</div>
+            <div class="tl-slot deep">11시<br/>DEEP</div>
+            <div class="tl-slot lunch">12시<br/>점심</div>
+            <div class="tl-slot">13시<br/><span style="font-weight:500;">협업</span></div>
+            <div class="tl-slot deep">14시<br/>DEEP</div>
+            <div class="tl-slot deep">15시<br/>DEEP</div>
+            <div class="tl-slot">16시<br/><span style="font-weight:500;">회의</span></div>
+            <div class="tl-slot">17시<br/><span style="font-weight:500;">정리</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">RULE 02 · 회의 30분 컷 규칙 (30-Min Cut)</div>
+              <div class="card-sub">사전 안건 24시간 전 공유 · 30분 내 결론 · 필수 인원 5인 이하</div>
+            </div>
+            <span class="badge badge-indigo">타임박싱</span>
+          </div>
+          <div class="grid-3" style="gap:10px;margin-top:8px;">
+            <div class="rule-card" style="text-align:center;padding:14px 10px;">
+              <div style="font-size:22px;font-weight:800;color:var(--teal-700);" class="tabular">24h</div>
+              <div style="font-size:12px;font-weight:700;margin-top:4px;">사전 안건 공유</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">비동기 사전 검토</div>
+            </div>
+            <div class="rule-card" style="text-align:center;padding:14px 10px;">
+              <div style="font-size:22px;font-weight:800;color:var(--teal-700);" class="tabular">30m</div>
+              <div style="font-size:12px;font-weight:700;margin-top:4px;">결론 도출 컷</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">장기 회의 차단</div>
+            </div>
+            <div class="rule-card" style="text-align:center;padding:14px 10px;">
+              <div style="font-size:22px;font-weight:800;color:var(--teal-700);" class="tabular">≤ 5명</div>
+              <div style="font-size:12px;font-weight:700;margin-top:4px;">필수 인원 참석</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">의사결정 중심</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Before & After Comparison -->
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">스마트 워크 도입 Before &amp; After 비교</div>
+            <div class="card-sub">기존 비효율 관행에서 2026 스마트 워크로의 전환 기준</div>
+          </div>
+          <div class="filter-pills" id="baFilter">
+            <button class="filter-pill active" data-mode="both">전체 비교</button>
+            <button class="filter-pill" data-mode="before">BEFORE 강조</button>
+            <button class="filter-pill" data-mode="after">AFTER 강조</button>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="compare-table" id="baTable">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>BEFORE (기존 비효율 관행)</th>
+                <th>AFTER (2026 스마트 워크)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>업무 몰입</td>
+                <td class="cell-before">수시 메신저·질문으로 집중력 상시 분산</td>
+                <td class="cell-after">코어 집중 시간제 운영 (알림 무음 · 몰입 보호)</td>
+              </tr>
+              <tr>
+                <td>회의 문화</td>
+                <td class="cell-before">안건 없는 60분+ 습관성 대면 회의 반복</td>
+                <td class="cell-after">30분 타임박싱 · 사전 문서 공유 · 비동기 리뷰</td>
+              </tr>
+              <tr>
+                <td>근무 기준</td>
+                <td class="cell-before">눈치 보기식 야근과 체류 시간 중심 평가</td>
+                <td class="cell-after">정시 퇴근 원칙 · 핵심 산출물(Output) 중심 평가</td>
+              </tr>
+              <tr>
+                <td>연락 예절</td>
+                <td class="cell-before">야간·주말 구분 없는 실시간 응답 압박</td>
+                <td class="cell-after">메신저 예약 발송 기본화 · 긴급 외 응답 유예</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Refresh Welfare Programs -->
+      <div class="grid-2">
+        <div class="program-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="badge badge-teal">PROGRAM 01</span>
+            <span style="font-size:12px;color:var(--text-muted);">회복 &amp; 멘탈 케어</span>
+          </div>
+          <div class="card-title" style="margin-bottom:4px;">마음 챙김 데이 &amp; 심리·신체 케어</div>
+          <div class="program-item">
+            <div class="program-item-title">마음 챙김 데이 (Mindfulness Day)</div>
+            <div class="program-item-desc">월 1회 ‘오후 4시 조기 퇴근’ 또는 리프레시 반차 제공</div>
+          </div>
+          <div class="program-item">
+            <div class="program-item-title">심리·신체 케어 지원</div>
+            <div class="program-item-desc">전문 심리 상담(EAP) · 사내 명상 및 스트레칭 클래스 운영 / 분기별 번아웃 자가진단 &amp; 팀 힐링 워크숍</div>
+          </div>
+        </div>
+
+        <div class="program-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="badge badge-indigo">PROGRAM 02</span>
+            <span style="font-size:12px;color:var(--text-muted);">자율 리듬 &amp; 유연성</span>
+          </div>
+          <div class="card-title" style="margin-bottom:4px;">유연근무제 확대 (Flexible Rhythm)</div>
+          <div class="program-item">
+            <div class="program-item-title">시차 출퇴근제 전면 자율화</div>
+            <div class="program-item-desc">오전 8시~10시 자율 출근으로 개인 생체 리듬 및 육아·생활 패턴 존중</div>
+          </div>
+          <div class="program-item">
+            <div class="program-item-title">원격 근무 및 시간 단위 연차</div>
+            <div class="program-item-desc">주 1~2회 하이브리드 원격 근무로 통근 피로 최소화 / 1시간 단위 연차 분할 사용 보장</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 기대 효과 및 로드맵 -->
+    <section id="sec-roadmap" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-num">SHEET 04 · EXPECTED IMPACT &amp; ROADMAP</div>
+          <h2 class="section-title">④ 도입 6개월 핵심 목표 KPI 및 단계별 실행 로드맵</h2>
+        </div>
+        <span class="section-note">로드맵 각 단계를 클릭해 조직 변화 궤적을 확인하고, 하단 시뮬레이터로 우리 조직 효과를 예측해 보세요.</span>
+      </div>
+
+      <!-- Target KPI 3 Cards -->
+      <div class="grid-3" style="margin-bottom: 18px;">
+        <div class="target-kpi-card">
+          <span class="badge badge-teal">TARGET KPI 01</span>
+          <div class="target-kpi-val tabular">+25%</div>
+          <div style="font-size:15px;font-weight:800;margin-bottom:6px;">업무 몰입도 상승</div>
+          <div style="font-size:12.5px;color:var(--text-sub);">집중 근무제로 고부가가치 핵심 성과 증대</div>
+        </div>
+
+        <div class="target-kpi-card">
+          <span class="badge badge-teal">TARGET KPI 02</span>
+          <div class="target-kpi-val tabular">-30%</div>
+          <div style="font-size:15px;font-weight:800;margin-bottom:6px;">핵심 인력 이직률 감소</div>
+          <div style="font-size:12.5px;color:var(--text-sub);">30대 실무진 번아웃 예방 및 장기 근속 유도</div>
+        </div>
+
+        <div class="target-kpi-card">
+          <span class="badge badge-teal">TARGET KPI 03</span>
+          <div class="target-kpi-val tabular">4.5 <span style="font-size:18px;color:var(--text-muted);">/ 5.0</span></div>
+          <div style="font-size:15px;font-weight:800;margin-bottom:6px;">조직 건강 지수</div>
+          <div style="font-size:12.5px;color:var(--text-sub);">자율·신뢰 기반의 긍정적 조직 문화 정착</div>
+        </div>
+      </div>
+
+      <!-- Roadmap Trajectory Chart + Interactive Stepper -->
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">단계별 실행 로드맵 및 변화 궤적 (AS-IS → 6개월+)</div>
+            <div class="card-sub">단계를 클릭하면 해당 시점의 변화 상태가 강조됩니다</div>
+          </div>
+          <span class="badge badge-teal" id="rmActiveBadge">TARGET · 도입 6개월+</span>
+        </div>
+
+        <!-- SVG Trajectory Line -->
+        <div style="width:100%;overflow-x:auto;margin-bottom:10px;">
+          <svg viewBox="0 0 900 130" style="width:100%;min-width:600px;height:130px;" aria-label="조직 변화 궤적 그래프">
+            <defs>
+              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#14B8A6" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <line x1="60" y1="105" x2="840" y2="105" stroke="#E2EAE7" stroke-width="1"/>
+            <line x1="60" y1="65" x2="840" y2="65" stroke="#E2EAE7" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="60" y1="25" x2="840" y2="25" stroke="#E2EAE7" stroke-dasharray="4 4" stroke-width="1"/>
+            <path d="M 90 95 L 270 78 L 450 60 L 630 40 L 810 22 L 810 105 L 90 105 Z" fill="url(#areaGrad)"/>
+            <polyline points="90,95 270,78 450,60 630,40 810,22" fill="none" stroke="#0F766E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <g id="rmNodes">
+              <circle cx="90" cy="95" r="7" fill="#E11D48" stroke="#fff" stroke-width="2.5" data-step="0" style="cursor:pointer"/>
+              <circle cx="270" cy="78" r="7" fill="#0D9488" stroke="#fff" stroke-width="2.5" data-step="1" style="cursor:pointer"/>
+              <circle cx="450" cy="60" r="7" fill="#0D9488" stroke="#fff" stroke-width="2.5" data-step="2" style="cursor:pointer"/>
+              <circle cx="630" cy="40" r="7" fill="#0D9488" stroke="#fff" stroke-width="2.5" data-step="3" style="cursor:pointer"/>
+              <circle cx="810" cy="22" r="9" fill="#0F766E" stroke="#CCFBF1" stroke-width="4" data-step="4" style="cursor:pointer"/>
+            </g>
+            <text x="90" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">AS-IS</text>
+            <text x="270" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">1개월 차</text>
+            <text x="450" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">2개월 차</text>
+            <text x="630" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#64748B">3개월 차+</text>
+            <text x="810" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">6개월+ (TARGET)</text>
+          </svg>
+        </div>
+
+        <div class="roadmap-steps" id="roadmapSteps">
+          <div class="rm-step" data-step="0">
+            <div class="rm-code">AS-IS</div>
+            <div class="rm-time">도입 전 (현재)</div>
+            <div class="rm-task">현황 진단 및 워라밸 개선안 수립</div>
+            <span class="rm-state">번아웃 · 피로 누적</span>
+          </div>
+          <div class="rm-step" data-step="1">
+            <div class="rm-code">STEP 01</div>
+            <div class="rm-time">도입 1개월 차</div>
+            <div class="rm-task">파일럿 팀 시범 운영 (핵심 2개 팀 집중 근무제 &amp; 회의 30분 컷)</div>
+            <span class="rm-state">집중 근무 · 회의 단축 안착</span>
+          </div>
+          <div class="rm-step" data-step="2">
+            <div class="rm-code">STEP 02</div>
+            <div class="rm-time">도입 2개월 차</div>
+            <div class="rm-task">연결 차단 · 복지 개시 (야간 예약 발송 &amp; 월 1회 마음 챙김 데이)</div>
+            <span class="rm-state">퇴근 후 휴식권 회복 시작</span>
+          </div>
+          <div class="rm-step" data-step="3">
+            <div class="rm-code">STEP 03</div>
+            <div class="rm-time">도입 3개월 차+</div>
+            <div class="rm-task">전사 확산 · 정례화 (분기별 피로도 서베이 기반 제도 고도화)</div>
+            <span class="rm-state">회복 리듬 정착 · 이직 감소</span>
+          </div>
+          <div class="rm-step active" data-step="4">
+            <div class="rm-code">TARGET</div>
+            <div class="rm-time">도입 6개월+</div>
+            <div class="rm-task">성과 평가 및 자율·신뢰 조직 문화 내재화</div>
+            <span class="rm-state">고몰입 · 지속 성장 선순환</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Impact Simulator -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">우리 조직 워라밸 도입 효과 시뮬레이터</div>
+            <div class="card-sub">제안서 목표 KPI(이직률 -30%, 번아웃 경험률 69.0%, 일 4시간 집중 근무) 기준 추정치</div>
+          </div>
+          <span class="badge badge-indigo">인터랙티브 계산기</span>
+        </div>
+
+        <div class="sim-grid">
+          <div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <span>조직 전체 인원</span>
+                <span class="tabular" style="color:var(--teal-700);" id="empVal">100명</span>
+              </div>
+              <input type="range" id="empSlider" min="20" max="1000" step="10" value="100" />
+            </div>
+
+            <div class="slider-group" style="margin-bottom:0;">
+              <div class="slider-head">
+                <span>현재 연간 이직률</span>
+                <span class="tabular" style="color:var(--teal-700);" id="turnVal">15%</span>
+              </div>
+              <input type="range" id="turnSlider" min="5" max="35" step="1" value="15" />
+            </div>
+          </div>
+
+          <div class="sim-results">
+            <div class="sim-metric">
+              <div class="sim-metric-lbl">현재 번아웃 위험군 (69%)</div>
+              <div class="sim-metric-val tabular" style="color:#E11D48;" id="simRisk">69명</div>
+              <div style="font-size:11px;color:var(--text-muted);">우선 케어 대상</div>
+            </div>
+            <div class="sim-metric">
+              <div class="sim-metric-lbl">연간 이탈 방지 인원 (-30%)</div>
+              <div class="sim-metric-val tabular" id="simSaved">4.5명</div>
+              <div style="font-size:11px;color:var(--text-muted);">핵심 인력 유지</div>
+            </div>
+            <div class="sim-metric">
+              <div class="sim-metric-lbl">월간 확보 몰입 시간</div>
+              <div class="sim-metric-val tabular" id="simHours">8,000h</div>
+              <div style="font-size:11px;color:var(--text-muted);">일 4h × 20영업일 기준</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      2026 직장인 번아웃 관리 및 워라밸 개선 제안 대시보드 · 원본 출처: <code>2026_직장인_번아웃_관리_및_워라밸_개선_제안_자료.xlsx</code> (잡코리아 · 글로벌 전문기관 통계 반영)
+    </footer>
+  </main>
+
+  <script>
+    // 1. Section Tab Navigation
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const sections = document.querySelectorAll('main > .section');
+
+    navTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        navTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.dataset.target;
+        sections.forEach(sec => {
+          if (target === 'all' || sec.id === target) {
+            sec.classList.remove('hidden');
+          } else {
+            sec.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 2. Age Group Click Interaction
+    const ageInsights = {
+      '20': '<strong>20대 주니어 실무진 (61.1% · 60%대):</strong> 초기 직무 적응 및 성장 불안이 동반되는 시기로, 명확한 온보딩과 심리적 안전감 형성이 중요합니다.',
+      '30': '<strong>30대 핵심 실무진 (75.3% · 전 연령 최고):</strong> 실무 책임이 집중되어 이탈 및 번아웃 리스크가 가장 높은 계층으로, 최우선 보호 및 업무 재설계가 필요합니다.',
+      '40': '<strong>40대 중간 관리자 (60.5% · 60%대):</strong> 팀 관리 부담과 조직 성과 압박이 상존하며, 회의 효율화 및 권한 위임 기반의 스마트 워크 정착이 효과적입니다.'
+    };
+    const ageCols = document.querySelectorAll('.age-col');
+    const ageInsightEl = document.getElementById('ageInsight');
+
+    ageCols.forEach(col => {
+      col.addEventListener('click', () => {
+        ageCols.forEach(c => c.classList.remove('selected'));
+        col.classList.add('selected');
+        const age = col.dataset.age;
+        ageInsightEl.innerHTML = ageInsights[age];
+        ageInsightEl.style.borderLeftColor = age === '30' ? '#F43F5E' : '#0F766E';
+      });
+    });
+
+    // 3. Before / After Table Filter
+    const baButtons = document.querySelectorAll('#baFilter .filter-pill');
+    const beforeCells = document.querySelectorAll('.cell-before');
+    const afterCells = document.querySelectorAll('.cell-after');
+
+    baButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        baButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.mode;
+        beforeCells.forEach(c => c.classList.toggle('dimmed', mode === 'after'));
+        afterCells.forEach(c => c.classList.toggle('dimmed', mode === 'before'));
+      });
+    });
+
+    // 4. Roadmap Interactive Stepper
+    const rmSteps = document.querySelectorAll('.rm-step');
+    const rmNodes = document.querySelectorAll('#rmNodes circle');
+    const rmBadge = document.getElementById('rmActiveBadge');
+    const rmLabels = [
+      'AS-IS · 도입 전 (현재)',
+      'STEP 01 · 도입 1개월 차',
+      'STEP 02 · 도입 2개월 차',
+      'STEP 03 · 도입 3개월 차+',
+      'TARGET · 도입 6개월+'
+    ];
+
+    function setRoadmapStep(idx) {
+      rmSteps.forEach((el, i) => el.classList.toggle('active', i === idx));
+      rmNodes.forEach((node, i) => {
+        node.setAttribute('r', i === idx ? '9' : '7');
+        node.setAttribute('stroke-width', i === idx ? '4' : '2.5');
+      });
+      rmBadge.textContent = rmLabels[idx];
+    }
+
+    rmSteps.forEach(step => {
+      step.addEventListener('click', () => setRoadmapStep(Number(step.dataset.step)));
+    });
+    rmNodes.forEach(node => {
+      node.addEventListener('click', () => setRoadmapStep(Number(node.dataset.step)));
+    });
+
+    // 5. Impact Simulator
+    const empSlider = document.getElementById('empSlider');
+    const turnSlider = document.getElementById('turnSlider');
+    const empVal = document.getElementById('empVal');
+    const turnVal = document.getElementById('turnVal');
+    const simRisk = document.getElementById('simRisk');
+    const simSaved = document.getElementById('simSaved');
+    const simHours = document.getElementById('simHours');
+
+    function updateSim() {
+      const emp = Number(empSlider.value);
+      const turn = Number(turnSlider.value);
+      empVal.textContent = emp.toLocaleString() + '명';
+      turnVal.textContent = turn + '%';
+
+      const riskCount = Math.round(emp * 0.69);
+      const savedCount = (emp * (turn / 100) * 0.30);
+      const focusHours = emp * 4 * 20;
+
+      simRisk.textContent = riskCount.toLocaleString() + '명';
+      simSaved.textContent = savedCount.toFixed(1) + '명';
+      simHours.textContent = focusHours.toLocaleString() + 'h';
+    }
+
+    empSlider.addEventListener('input', updateSim);
+    turnSlider.addEventListener('input', updateSim);
+    updateSim();
+
+    // 6. Floating Tooltip for SVG & Bars
+    const tooltip = document.getElementById('tooltip');
+    document.querySelectorAll('[data-tip]').forEach(el => {
+      el.addEventListener('mouseenter', e => {
+        tooltip.textContent = el.dataset.tip;
+        tooltip.style.opacity = '1';
+      });
+      el.addEventListener('mousemove', e => {
+        tooltip.style.left = (e.clientX + 14) + 'px';
+        tooltip.style.top = (e.clientY - 36) + 'px';
+      });
+      el.addEventListener('mouseleave', () => {
+        tooltip.style.opacity = '0';
+      });
+    });
+  </script>
+</body>
+</html>
